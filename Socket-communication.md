@@ -1,0 +1,16 @@
+## How to communicate through the server
+
+In _/opt/morseLab/socket_ there are server.py and 2 clients (as example). The server allows to communicate between robots, they can also run on different machines. Clients must comply with a protocol, on which communication is based. Server has a sequential structure: after that the connection with robots is opened, in an infinite loop server checks the presence of messages and sends them to the robots. To run the server, launch _eduMorseRunner.py_ script.  
+First of all a client must create a socket, in the example clients are written in Python but it's analogue in other languages, as C or Java. Server is identified by a host and a port number. If  server and client are running on the same machine host is _localhost_, otherwise host is IP number of the machine where server is running. Port number is 4001.
+
+### Communication protocol
+After that the connection with server is opened, a client must communicate its name, that is the name of the robot. Other messages can be sent only after that server communicates to all the clients the initial message _Start_. Until all clients are not connected, communication can't start. Attention: _score.py_ is also a client and its name is _SCORE_.  
+Messages must be made of 2 parts: the name of receiver, then the text of the message enclosed in braces. For example if the receiver is _robot_ and the text is _Hello Robot_, the message is _robot{Hello Robot}_. The last sent character must be _}_.  
+In robot.py and robot2.py are used some functions to send and receive messages and to check if there are unread messages in the socket, if program in Python language these functions can be simply imported and then used: at the top of the script of a new client type ```import robot``` and for example use ```robot.send``` to indicate _send_ function.  
+Each message has a final character, end of transmission (EOT) or in hexadecimal 04; this character is already added by _send_ function.  
+#### Functions that can be imported
+>```receive(conn)``` and ```messageInSocket(s)``` need as parameter the socket connection  
+>```send(message, socket)``` needs as parameter the message and the socket connection
+
+### Server schema
+![server.png](https://github.com/danieledema/eduMorse/blob/master/wikiImages/server.png)
