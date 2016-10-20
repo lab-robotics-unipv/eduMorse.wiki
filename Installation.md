@@ -4,7 +4,7 @@ The script allows to create a new MORSE simulation.
 To create a new simulation run _edumorseCreate.sh_, type in a terminal:  
 ```$ chmod +x edumorseCreate.sh```  
 ```$ ./edumorseCreate.sh projectName```  
-The script needs as argument the name of the project to create. The project folder has the same name of the project and inside it there are the same files of _/opt/morseLab/test___toml_. Characteristics of the simulation can be changed  by editing the configuration file _g.toml_ in the project folder. The project folder is created in the same directory of the execution of the script.
+The script needs as argument the name of the project to create. The project folder has the same name of the project and inside it there are the same files of _/opt/morseLab/test_toml_. Characteristics of the simulation can be changed  by editing the configuration file _g.toml_ in the project folder. The project folder is created in the same directory of the execution of the script.
 
 #### eduMorseRunner.py
 This Python script allows to execute the utilities of the project, as the server and the score script. It works only if a simulation is previously started.  
