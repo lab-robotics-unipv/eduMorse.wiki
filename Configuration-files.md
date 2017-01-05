@@ -1,26 +1,31 @@
-In order to start a Morse simulation, [TOML](https://github.com/toml-lang/toml) format is used to define necessary informations.  
-This is a schema of configuration files used in the project.  
-![toml](https://github.com/danieledema/eduMorse/blob/master/wikiImages/toml.png)
+To configure an eduMorse simulation, some configuration files using the [TOML](https://github.com/toml-lang/toml) format are used to define necessary parameters.
 
-Below there are details about TOML files.
-### g.toml (it defines what are the game and the robots)
+# Configuration of the simulation
+
 It's in the project folder.
-> **game**
-* name -> name of TOML file that defines the type of game; type it without file extension; the file can be in the same directory of the project or in _/opt/morseLab/games_
-* fastmode -> if it's true MORSE switches to a simpler rendering method (wireframe) which leads to much faster performances; if it's false simulation has the normal display  
-> **game.robot** (repeat for each robot)
-* file -> name of TOML file that defines the robot; type it without file extension; the file can be in the same directory of the project or in _/opt/morseLab/games/robots_
-* name -> name given to a robot, it must be unique  
-> **game.camera_position** (this camera shows its pictures in a box)
-* robot -> name of the robot that has the camera
-* x_cam, y_cam, z_cam -> 3D position of the camera, positioned on the body of a robot
-* p_cam, q_cam, r_cam -> rotational position of the camera, positioned on the body of a robot
 
-### tutorial.toml (it configures the characteristics of the game)
+The simulation has the following parameters:
+
+* `name` : a string representing the name of the TOML file that defines the rules of the simulation; the name must be specified without extension (which must be `.toml`); the file can be in the same directory of the project or in `opt/morseLab/games`;
+* `fastmode` : defines the rendering method used by MORSE; if it is `true`, MORSE switches to a simpler rendering method (called _wireframe_) which leads to much faster performance;
+
+For each robot involved in the simulation, the following parameters are required (repeat for each robot):
+
+* `name` : an unique name associated to the robot;
+* `file` : filename of the TOML configuration file that contains the specifications of the robot; it must be specified without file extension; the file can be in the project directory or into `opt/morseLab/games/robots`
+
+The `camera_position` parameter specifies which robot holds the camera; only one camera is allowed in each simulation. The camera shows images within a box. Its pararameters are:
+
+* `robot` : name of the robot that holds the camera;
+* `x_cam`, `y_cam`, `z_cam` : 3D position of the camera, positioned on the body of a robot;
+* `p_cam`, `q_cam`, `r_cam` : rotational position of the camera, positioned on the body of a robot.
+
+# Confguration of the rules
+
 > **game**
 * numrobot -> number of robots allowed in the simulation
 * numobject -> number of objects allowed in the simulation
-* map -> name of blend file of the map; type it without extension; the file can be in the same directory of the project or in _/opt/morseLab/games/maps_
+* map -> name of blend file of the map, without extension; the file can be in the same directory of the project or in _/opt/morseLab/games/maps_
 * actuators -> types of actuators allowed in the simulation
 * sensors ->  types of sensors allowed in the simulation  
 > **game.objects** (repeat for each object)
