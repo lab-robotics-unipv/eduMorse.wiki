@@ -1,3 +1,5 @@
+eduMorse has been successfully testeed and installed on Linux machines.
+
 For informations about installation read [README.md](https://github.com/danieledema/eduMorse/blob/master/README.md).
 #### eduMorseCreate.sh
 The script allows to create a new MORSE simulation.  
