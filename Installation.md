@@ -1,7 +1,9 @@
-eduMorse has been successfully testeed and installed on Linux machines.
+eduMorse has been successfully tested and installed on Debian-based Linux machines. The installer relies on the use of `apt-get` for installing the dependencies.
 
 For informations about installation read [README.md](https://github.com/danieledema/eduMorse/blob/master/README.md).
+
 #### eduMorseCreate.sh
+
 The script allows to create a new MORSE simulation.  
 To create a new simulation run _edumorseCreate.sh_, type in a terminal:  
 ```$ chmod +x edumorseCreate.sh```  
