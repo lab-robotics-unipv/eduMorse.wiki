@@ -52,11 +52,14 @@ The `camera_position` parameter specifies which robot holds the camera; only one
 
 # Configuration of each robot
 
-> **robot**
-* type -> type of the robot  
-> **robot.actuators** (repeat for each actuator)
-* id -> name of the actuator, it must be unique, don't use the dot in the name  
-* type -> type of the actuator  
+The parameters that can be specified for each robot are the following:
+
+* `type` : a string that specifies the type of the robot, selected among a list of possible types
+
+For each actuator:
+
+* `id` : unique name of the actuator as a string; can not contain the special character `.` (dot) in the name
+* `type` : type of the actuator  
 > **robot.actuators.properties** (optional)
 * optional field: it depends on which actuator is used  
 for example if the type is _MotionVW_, it can be set the option _ControlType_: kind of control, it can be _Velocity_ or _Position_  
@@ -64,16 +67,21 @@ for example if the type is _MotionVW_, it can be set the option _ControlType_: k
 * type -> type of interface added to the actuator  
 **robot.actuators.interface.properties** (optional)
 * optional field: it depends on which interface is used  
-for example if the interface is _ROS_, it can be set the option _topic_: it defines the name of the topic exported by the component  
-> **robot.sensors** (repeat for each sensor)  
-view robot.actuators, fields have the same names and functions  
-> **robot.collision**
-* zTran -> z axis position of the sensor, use it to translate the sensor up or down along the robot  
-* x, y, z -> dimensions of collision sensor (it's already added at the robot), set them to surround the body of the robot
+for example if the interface is _ROS_, it can be set the option _topic_: it defines the name of the topic exported by the component
+
+
+For each sensor, the following parameters can be set:
+
+* see `actuators`: fields have the same names and meaning
+
+The collision sensor is defined by the following parameters:
+
+* `x`, `y`, `z` : dimensions of collision sensor (it's already added at the robot), set them to surround the body of the robot
+* `zTran` : z axis position of the sensor, use it to translate the sensor up or down along the robot  
 
 # Configuration of the objects involved in collisions
 
-It's in the project folder.
+This configuration file has to be present in the project folder.
 
 For each object, the following parameters can be specified:
 
