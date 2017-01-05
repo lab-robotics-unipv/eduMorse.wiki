@@ -26,8 +26,8 @@ $ ./eduMorseRunner.py projectName
 
 The script executes `server.py`, `collision.py`, `layer.py`, in this order. Afterwards, it waits for an input from keyboard.
 
-When all the clients (the robots) are connected to the server, **continue the execution of the script typing `start`**. After the start message, `eduMorseRunner` executes `score.py` and the simulation starts: collisions are detected and score is counted.
+When all the clients (the robots) are connected to the server, **continue the execution of the script typing `start`**. After the start message, `eduMorseRunner` executes `score.py` and the simulation starts: collisions are detected and score is accounted for the robots.
 
-When all the robots reache zero points or when the time of the simulation runs out, `score.py` terminates its execution. To stop the other scripts press `Ctrl+C`, then eduMorseRunner stops _collision.py_, _layer.py_, _score.py_ and _server.py_ at regular intervals of time of one second. If the starting message is wrong, `score.py` is not launched and the other scripts are turned off.
+When all the robots reach zero points or when the time of the simulation runs out, `score.py` terminates its execution. To stop the other scripts press `Ctrl+C`, then eduMorseRunner stops `collision.py`, `layer.py`, `score.py` and `server.py` at regular intervals of time of one second. If the starting message is wrong, `score.py` is not launched and the other scripts are turned off.
 
 The script needs as parameter the name of the simulation to be used within `layer.py` and `score.py` to identify the project that will be considered.
