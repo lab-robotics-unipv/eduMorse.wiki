@@ -50,7 +50,8 @@ The `camera_position` parameter specifies which robot holds the camera; only one
 * initialScore -> initial score of the robots, its default value is 0
 * stopFlag -> if it's set to true the lowest score for the robots is zero and a robot with zero points is stopped, its default value is false
 
-### r.toml (configuration of a robot)
+# Configuration of each robot
+
 > **robot**
 * type -> type of the robot  
 > **robot.actuators** (repeat for each actuator)
@@ -70,10 +71,12 @@ view robot.actuators, fields have the same names and functions
 * zTran -> z axis position of the sensor, use it to translate the sensor up or down along the robot  
 * x, y, z -> dimensions of collision sensor (it's already added at the robot), set them to surround the body of the robot
 
-### l.toml (it defines which objects can be involved in collisions)
+# Configuration of the objects involved in collisions
+
 It's in the project folder.
-> **layer**  
-> **layer.score** (optional, repeat for each object)
-* obj -> name of the object
-* score -> score assigned to the object
-* stop -> if a robot collides an object with the stop value set to true, it can't move in the map
+
+For each object, the following parameters can be specified:
+
+* `obj` : name of the object;
+* `score` : score assigned to the object;
+* `stop` : if a robot collides an object with the stop value set to true, it can't move in the map.
