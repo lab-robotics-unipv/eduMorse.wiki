@@ -20,7 +20,7 @@ The `camera_position` parameter specifies which robot holds the camera; only one
 * `x_cam`, `y_cam`, `z_cam` : 3D position of the camera, positioned on the body of a robot;
 * `p_cam`, `q_cam`, `r_cam` : rotational position of the camera, positioned on the body of a robot.
 
-# Confguration of the rules
+# Configuration of the rules
 
 > **game**
 * numrobot -> number of robots allowed in the simulation
