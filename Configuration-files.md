@@ -66,15 +66,17 @@ For each actuator:
 
 * `id` : unique name of the actuator as a string; can not contain the special character `.` (dot) in the name
 * `type` : type of the actuator  
-> **robot.actuators.properties** (optional)
-* optional field: it depends on which actuator is used  
-for example if the type is _MotionVW_, it can be set the option _ControlType_: kind of control, it can be _Velocity_ or _Position_  
-> **robot.actuators.interface** (optional)
-* type -> type of interface added to the actuator  
-**robot.actuators.interface.properties** (optional)
-* optional field: it depends on which interface is used  
-for example if the interface is _ROS_, it can be set the option _topic_: it defines the name of the topic exported by the component
 
+Robot.actuators.properties (optional):
+
+* optional field: it depends on which actuator is used  
+for example if the type is _MotionVW_, it can be set the option _ControlType_: kind of control, it can be `Velocity` or `Position`
+
+Actuators interface (optional)
+
+* `type` : type of interface added to the actuator  
+**robot.actuators.interface.properties** (optional)
+* optional field: it depends on which interface is used for example if the interface is _ROS_, it can be set the option _topic_: it defines the name of the topic exported by the component
 
 For each sensor, the following parameters can be set:
 
