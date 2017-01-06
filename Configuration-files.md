@@ -52,7 +52,7 @@ Time and scoring related parameters:
 * `timeSimu` : time of the simulation taken into account by score.py
 * `scoreZero` : continue to calculate scoring until a robot reaches zero points
 * `endTime` : continue to calculate scoring until time runs out  
-* `k` -> constant multiplied by the time in score count; it can be zero, positive or negative and its default value is zero
+* `k` : constant multiplied by the time in score count; it can be zero, positive or negative and its default value is zero
 * `initialScore` : initial score of the robots, its default value is 0
 * `stopFlag` : if it's set to true the lowest score for the robots is zero and a robot with zero points is stopped, its default value is false
 
