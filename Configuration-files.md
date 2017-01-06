@@ -14,7 +14,7 @@ For each robot involved in the simulation, the following parameters are required
 * `name` : an unique name associated to the robot;
 * `file` : filename of the TOML configuration file that contains the specifications of the robot; it must be specified without file extension; the file can be in the project directory or into `opt/morseLab/games/robots`
 
-The `camera_position` parameter specifies which robot holds the camera; only one camera is allowed in each simulation. The camera shows images within a box. Its pararameters are:
+The `camera_position` parameter specifies which robot holds the camera; only one camera is allowed in each simulation. The camera shows images within a box. Its parameters are:
 
 * `robot` : name of the robot that holds the camera;
 * `x_cam`, `y_cam`, `z_cam` : 3D position of the camera, positioned on the body of a robot;
@@ -30,7 +30,7 @@ The `camera_position` parameter specifies which robot holds the camera; only one
 
 For every object included in the simulation:
 
-* file : namename of the blend file of the object; type it without extension; the file can be in the same directory of the project or in `/opt/morseLab/games/objects`
+* `file` : name of the blend file of the object; type it without extension; the file can be in the same directory of the project or in `/opt/morseLab/games/objects`
 * `name` : unique label given to an object
 * `x`, `y`, `z` : 3D position of the object in the map  
 * optional object properties
