@@ -22,33 +22,39 @@ The `camera_position` parameter specifies which robot holds the camera; only one
 
 # Configuration of the rules
 
-> **game**
-* numrobot -> number of robots allowed in the simulation
-* numobject -> number of objects allowed in the simulation
-* map -> name of blend file of the map, without extension; the file can be in the same directory of the project or in _/opt/morseLab/games/maps_
-* actuators -> types of actuators allowed in the simulation
-* sensors ->  types of sensors allowed in the simulation  
-> **game.objects** (repeat for each object)
-* file -> name of the blend file of the object; type it without extension; the file can be in the same directory of the project or in _/opt/morseLab/games/objects_
-* name -> name given to an object, it must be unique
-* x, y, z -> 3D position of the object in the map  
-**game.objects.properties** (optional)
-* Label -> the name of the object
-* Object -> if it's true, the object is set to be interactive  
-> **game.camera_position**
-* x_cam, y_cam, z_cam -> 3D position of the camera that frames simulation
-* p_cam, q_cam, r_cam ->  rotational position of the camera that frames simulation  
-> **game.robot_position** (repeat for each robot)
-* x, y, z -> 3D position of the robot in the map
-* p, q, r -> rotational position of the robot in the map  
-> **game.time** (configuration of score script)
-* timeSimu -> time of the simulation taken into account by score.py
-* scoreZero -> continue to calculate scoring until a robot reaches zero points
-* endTime -> continue to calculate scoring until time runs out  
-> **game.initScore** (optional informations about score calculation)
-* k -> constant multiplied by the time in score count; it can be zero, positive or negative and its default value is zero
-* initialScore -> initial score of the robots, its default value is 0
-* stopFlag -> if it's set to true the lowest score for the robots is zero and a robot with zero points is stopped, its default value is false
+* `numrobot` : the number of robots allowed in the simulation
+* `numobject` : the number of objects allowed in the simulation
+* `map` : the name of blend file of the map, without extension; the file can be in the same directory of the project or in `/opt/morseLab/games/maps`
+* `actuators` : list of types of actuators allowed in the simulation
+* `sensors` : list of types of sensors allowed in the simulation
+
+For every object included in the simulation:
+
+* file : namename of the blend file of the object; type it without extension; the file can be in the same directory of the project or in `/opt/morseLab/games/objects`
+* `name` : unique label given to an object
+* `x`, `y`, `z` : 3D position of the object in the map  
+* optional object properties
+** `label` : the name of the object
+** `object` : if `true`, the object is set to be interactive  
+
+Definition of the camera position:
+
+* `x_cam`, `y_cam`, `z_cam` : 3D position of the camera that frames simulation
+* `p_cam`, `q_cam`, `r_cam` : rotational position of the camera that frames simulation  
+
+Robot positions (for each robot):
+
+* `x`, `y`, `z` : 3D position of the robot in the map
+* `p`, `q`, `r` : rotational position of the robot in the map  
+
+Time and scoring related parameters:
+
+* `timeSimu` : time of the simulation taken into account by score.py
+* `scoreZero` : continue to calculate scoring until a robot reaches zero points
+* `endTime` : continue to calculate scoring until time runs out  
+* `k` -> constant multiplied by the time in score count; it can be zero, positive or negative and its default value is zero
+* `initialScore` : initial score of the robots, its default value is 0
+* `stopFlag` : if it's set to true the lowest score for the robots is zero and a robot with zero points is stopped, its default value is false
 
 # Configuration of each robot
 
