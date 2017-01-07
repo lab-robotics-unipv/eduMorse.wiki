@@ -2,13 +2,19 @@ There are C and Java libraries to communicate at specific actuators or sensors o
 Now only Infrared Proximity, Pose and Proximity are supported in the libraries, there is also the possibility to set the speed of the robot using as actuator MotionVW.
 
 # C
+
 SCons tool is used to create _libcBindings.a_ static library. If installation doesn't work well, SConstruct file is in _cBindings_ folder to generate the library (type in a terminal ```scons``` and then ```scons -c```). This library allows to use JSON format to interchange data with available sensors.
 
 #### cJSON.c
+
 [JSON parser](https://github.com/DaveGamble/cJSON) in c, it's part of a Github project  
-> ```const char *cJSON_GetErrorPtr(void)``` for analysing failed parses, this returns a pointer to the parse error  
-> ```static int cJSON_strcasecmp(const char *s1, const char *s2)``` compare two strings  
-> ```static char *cJSON_strdup(const char *str)``` duplicate a string  
+
+```const char *cJSON_GetErrorPtr(void)``` for analysing failed parses, this returns a pointer to the parse error  
+
+```static int cJSON_strcasecmp(const char *s1, const char *s2)``` compare two strings  
+
+```static char *cJSON_strdup(const char *str)``` duplicate a string  
+
 > ```void cJSON_InitHooks(cJSON_Hooks *hooks)``` supply malloc, realloc and free functions to cJSON  
 > ```static cJSON *cJSON_New_Item(void)``` internal constructor  
 > ```void cJSON_Delete(cJSON *c)``` delete a cJSON structure  
