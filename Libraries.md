@@ -158,89 +158,13 @@ Java library _sensorActuators.jar_ has been created using NetBeans IDE 8.1 with 
 
 Interface that defines actuators' task  
 
-> ```void act(Map map)```
+* ```void act(Map map)```
 
 ### DistanceSensor.java
 
 This class represents Proximity sensor, it extends JsonSocketSensor.  
 
-``` public DistanceSensor(String parent, String name, String address, int port)``` constructor  
-
-parent  -> name of robot  
-name -> name of actuator  
-address -> address of the server  
-port -> server's port  
-
-```public void sense()``` manages data from sensor  
-
-### IrSensor.java
-
-This class represents Infrared Proximity sensor, it extends `JsonSocketSensor`.  
-
-```public IrSensor(String parent, String name, String address, int port)``` constructor  
-
-parent  -> name of robot  
-name -> name of actuator  
-address -> address of the server  
-port -> server's port  
-
-```public void sense()``` manages data from sensor  
-
-### JsonSocketSensor.java
-
-Abstract class that extends SocketSensor, it allows to parse data in JSON format.  
-
-```public void sense()```
-
-Transforms sensor's answer in a JSON object.  
-
-```private boolean messageIsValid(JSONObject JS)```
-
-Checks if message is valid or not.  
-JS -> json object instance  
-
-### PoseSensor.java
-
-This class represents Infrared Pose sensor, it extends JsonSocketSensor.  
-
-```public PoseSensor(String parent, String name, String address, int port)```
-
-Constructor  
-
-parent  -> name of robot  
-name -> name of actuator  
-address -> address of the server  
-port -> server's port  
-
-```public void sense()```
-
-Manages data from sensor. 
- 
-### Sensor.java
-
-Abstract class that represents a sensor.  
-
-```public abstract void sense()```  
-
-```public void setSensorListener(SensorListener sl)```  
-
-### SensorListener.java
-
-Interface that defines methods to collect data  
-
-```void onSense(int meas)```  
-
-```void onSense(double meas)```  
-
-```void onSense(double[] meas)```  
-
-```void onSense(String s, HashMap<String, Double> map)```  
-
-### SocketActuator.java
-
-Abstract class, it implements Actuator and allows to communicate through socket with an actuator  
-
-```public SocketActuator(String parent, String name, String address, int port)```
+* ``` public DistanceSensor(String parent, String name, String address, int port)```
 
 Constructor.  
 
@@ -249,14 +173,98 @@ name -> name of actuator
 address -> address of the server  
 port -> server's port  
 
-```protected String sendRequest(String request)```
+* ```public void sense()``` 
+
+Handles data from the sensor.  
+
+### IrSensor.java
+
+This class represents Infrared Proximity sensor, it extends `JsonSocketSensor`.  
+
+* ```public IrSensor(String parent, String name, String address, int port)```
+
+Constructor.  
+
+parent  -> name of robot  
+name -> name of actuator  
+address -> address of the server  
+port -> server's port  
+
+* ```public void sense()```
+
+Handles data from the sensor.  
+
+### JsonSocketSensor.java
+
+Abstract class that extends SocketSensor, it allows to parse data in JSON format.  
+
+* ```public void sense()```
+
+Transforms sensor's answer in a JSON object.  
+
+* ```private boolean messageIsValid(JSONObject JS)```
+
+Checks if message is valid or not.  
+JS -> json object instance  
+
+### PoseSensor.java
+
+This class represents Infrared Pose sensor, it extends JsonSocketSensor.  
+
+* ```public PoseSensor(String parent, String name, String address, int port)```
+
+Constructor  
+
+parent  -> name of robot  
+name -> name of actuator  
+address -> address of the server  
+port -> server's port  
+
+* ```public void sense()```
+
+Manages data from sensor. 
+ 
+### Sensor.java
+
+Abstract class that represents a sensor.  
+
+* ```public abstract void sense()```  
+
+* ```public void setSensorListener(SensorListener sl)```  
+
+### SensorListener.java
+
+Interface that defines methods to collect data  
+
+* ```void onSense(int meas)```  
+
+* ```void onSense(double meas)```  
+
+* ```void onSense(double[] meas)```  
+
+* ```void onSense(String s, HashMap<String, Double> map)```  
+
+### SocketActuator.java
+
+Abstract class, it implements Actuator and allows to communicate through socket with an actuator  
+
+* ```public SocketActuator(String parent, String name, String address, int port)```
+
+Constructor.  
+
+parent  -> name of robot  
+name -> name of actuator  
+address -> address of the server  
+port -> server's port  
+
+* ```protected String sendRequest(String request)```
 
 Sends a request to an actuator.  
 
 request -> request to the actuator  
 returns: a string or an IOException  
 
-```protected int isValid(String resp, String req)```
+* ```protected int isValid(String resp, String req)```
 
 Checks if answer from the actuator is valid or not.  
 
@@ -264,7 +272,7 @@ resp -> actuator's answer
 req -> request to the actuator  
 **returns:* a positive number if it's valid or -1 in case of errors  
 
-```protected boolean messageIsValid(Map map)```
+* ```protected boolean messageIsValid(Map map)```
 
 Checks if map's keys are correct.  
 
@@ -274,21 +282,21 @@ map -> key-value pair where key is the parameter to be controlled and value it's
 
 Abstract class, it extends Sensor and allows to communicate through socket with a sensor.  
 
-```public SocketSensor(String address, int port)```
+* ```public SocketSensor(String address, int port)```
 
 Constructor.  
 
 address -> address of the server  
 port -> server's port  
 
-```protected String sendRequest(String request)```
+* ```protected String sendRequest(String request)```
 
 Sends a request to a sensor.  
 
 request -> request to the sensor  
 **returns:** a string or an IOException  
 
-```protected int isValid(String resp, String req)```
+* ```protected int isValid(String resp, String req)```
 
 Checks if answer from the sensor is valid or not.  
 
@@ -300,7 +308,7 @@ req -> request to the sensor
 
 It extends SocketActuator and allows to set speed of a robot.  
 
-```public SpeedActuator(String parent, String name, String address, int port)```
+* ```public SpeedActuator(String parent, String name, String address, int port)```
 
 Constructor.  
 
@@ -309,7 +317,7 @@ name -> name of actuator
 address -> address of the server  
 port -> server's port  
 
-```public void act(Map map)```
+* ```public void act(Map map)```
 
 Checks if map is valid and then sends request at the robot.  
 
@@ -319,39 +327,39 @@ The following classes are not part of the library. They are in _/opt/morseLab/te
 
 It represents a robot, its attributes are sensors and actuators.  
 
-```public Robot(String _name)```
+* ```public Robot(String _name)```
 
 Constructor, check if _address_ and _port_ are correct in sensors' and actuators' parameters  
 
 _name -> robot's name  
 
-```public void run()```
+* ```public void run()```
 
 Initializes sensors and actuators.  
 
-```class PoseSensorListener```
+* ```class PoseSensorListener```
 
 Inner class, it implements SensorListener.  
 
-```class IrSensorListener```
+* ```class IrSensorListener```
 
 Inner class, it implements SensorListener.  
 
-```class DistanceSensorListener``` inner class, it implements SensorListener  
+* ```class DistanceSensorListener``` inner class, it implements SensorListener  
 
 ### RobotSimulation.java
 
 It contains main methods  
 
-```public RobotSimulation()```
+* ```public RobotSimulation()```
 
 Constructor, it creates a robot instance.  
 
-```public void run()```
+* ```public void run()```
 
 It starts robot's activity.  
 
-```public static void main(String[] args)```
+* ```public static void main(String[] args)```
 
 It starts a new simulation.  
 
