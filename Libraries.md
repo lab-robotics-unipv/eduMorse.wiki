@@ -1,5 +1,10 @@
-There are C and Java libraries to communicate at specific actuators or sensors of a robot in a simulation session. Find the libraries in _/opt/morseLab/libraries_. For Python there is an example script in _/opt/morseLab/test_toml_.  
-Now only Infrared Proximity, Pose and Proximity are supported in the libraries, there is also the possibility to set the speed of the robot using as actuator MotionVW.
+C and Java libraries to communicate with specific actuators and sensors of a robot in a simulation session are available. they can be found in _/opt/morseLab/libraries_.
+
+For Python there is an example script in _/opt/morseLab/test_toml_.  
+
+At the time of this writing, the libraries support Infrared Proximity, Pose and Proximity are supported in the libraries. There is also the possibility to set the speed of the robot using as actuator MotionVW.
+
+Other sensors and actuators are supported using raw communication.
 
 # C
 
@@ -149,116 +154,215 @@ serverport -> server's port
 
 Java library _sensorActuators.jar_ has been created using NetBeans IDE 8.1 with JDK 1.8.0_91.  
 
-#### Actuator.java
+### Actuator.java
 
 Interface that defines actuators' task  
 
 > ```void act(Map map)```
 
-#### DistanceSensor.java
+### DistanceSensor.java
 
 This class represents Proximity sensor, it extends JsonSocketSensor.  
 
->``` public DistanceSensor(String parent, String name, String address, int port)``` constructor  
+``` public DistanceSensor(String parent, String name, String address, int port)``` constructor  
+
 parent  -> name of robot  
 name -> name of actuator  
 address -> address of the server  
 port -> server's port  
-> ```public void sense()``` manages data from sensor  
 
-#### IrSensor.java
-this class represents Infrared Proximity sensor, it extends JsonSocketSensor  
-> ```public IrSensor(String parent, String name, String address, int port)``` constructor  
+```public void sense()``` manages data from sensor  
+
+### IrSensor.java
+
+This class represents Infrared Proximity sensor, it extends `JsonSocketSensor`.  
+
+```public IrSensor(String parent, String name, String address, int port)``` constructor  
+
 parent  -> name of robot  
 name -> name of actuator  
 address -> address of the server  
 port -> server's port  
-> ```public void sense()``` manages data from sensor  
 
-#### JsonSocketSensor.java
-abstract class that extends SocketSensor, it allows to parse data in JSON format  
-> ```public void sense()``` transforms sensor's answer in a JSON object  
-> ```private boolean messageIsValid(JSONObject JS)``` checks if message is valid or not  
+```public void sense()``` manages data from sensor  
+
+### JsonSocketSensor.java
+
+Abstract class that extends SocketSensor, it allows to parse data in JSON format.  
+
+```public void sense()```
+
+Transforms sensor's answer in a JSON object.  
+
+```private boolean messageIsValid(JSONObject JS)```
+
+Checks if message is valid or not.  
 JS -> json object instance  
 
-#### PoseSensor.java
-this class represents Infrared Pose sensor, it extends JsonSocketSensor  
-> ```public PoseSensor(String parent, String name, String address, int port)``` constructor  
+### PoseSensor.java
+
+This class represents Infrared Pose sensor, it extends JsonSocketSensor.  
+
+```public PoseSensor(String parent, String name, String address, int port)```
+
+Constructor  
+
 parent  -> name of robot  
 name -> name of actuator  
 address -> address of the server  
 port -> server's port  
-> ```public void sense()``` manages data from sensor  
 
-#### Sensor.java
-abstract class that represents a sensor  
-> ```public abstract void sense()```  
-> ```public void setSensorListener(SensorListener sl)```  
+```public void sense()```
 
-#### SensorListener.java
-interface that defines methods to collect data  
-> ```void onSense(int meas)```  
-> ```void onSense(double meas)```  
-> ```void onSense(double[] meas)```  
-> ```void onSense(String s, HashMap<String, Double> map)```  
+Manages data from sensor. 
+ 
+### Sensor.java
 
-#### SocketActuator.java
-abstract class, it implements Actuator and allows to communicate through socket with an actuator  
-> ```public SocketActuator(String parent, String name, String address, int port)``` constructor  
+Abstract class that represents a sensor.  
+
+```public abstract void sense()```  
+
+```public void setSensorListener(SensorListener sl)```  
+
+### SensorListener.java
+
+Interface that defines methods to collect data  
+
+```void onSense(int meas)```  
+
+```void onSense(double meas)```  
+
+```void onSense(double[] meas)```  
+
+```void onSense(String s, HashMap<String, Double> map)```  
+
+### SocketActuator.java
+
+Abstract class, it implements Actuator and allows to communicate through socket with an actuator  
+
+```public SocketActuator(String parent, String name, String address, int port)```
+
+Constructor.  
+
 parent  -> name of robot  
 name -> name of actuator  
 address -> address of the server  
 port -> server's port  
-> ```protected String sendRequest(String request)```sends a request to an actuator  
+
+```protected String sendRequest(String request)```
+
+Sends a request to an actuator.  
+
 request -> request to the actuator  
 returns: a string or an IOException  
-> ```protected int isValid(String resp, String req)```checks if answer from the actuator is valid or not  
+
+```protected int isValid(String resp, String req)```
+
+Checks if answer from the actuator is valid or not.  
+
 resp -> actuator's answer  
 req -> request to the actuator  
-returns: a positive number if it's valid or -1 in case of errors  
-> ```protected boolean messageIsValid(Map map)``` checks if map's keys are correct  
+**returns:* a positive number if it's valid or -1 in case of errors  
+
+```protected boolean messageIsValid(Map map)```
+
+Checks if map's keys are correct.  
+
 map -> key-value pair where key is the parameter to be controlled and value it's a numerical quantity, for example "linVel", 1  
 
-#### SocketSensor.java
-abstract class, it extends Sensor and allows to communicate through socket with a sensor  
-> ```public SocketSensor(String address, int port)``` constructor  
+### SocketSensor.java
+
+Abstract class, it extends Sensor and allows to communicate through socket with a sensor.  
+
+```public SocketSensor(String address, int port)```
+
+Constructor.  
+
 address -> address of the server  
 port -> server's port  
-> ```protected String sendRequest(String request)``` sends a request to a sensor  
+
+```protected String sendRequest(String request)```
+
+Sends a request to a sensor.  
+
 request -> request to the sensor  
-returns: a string or an IOException  
-> ```protected int isValid(String resp, String req)``` checks if answer from the sensor is valid or not  
+**returns:** a string or an IOException  
+
+```protected int isValid(String resp, String req)```
+
+Checks if answer from the sensor is valid or not.  
+
 resp -> sensor's answer  
 req -> request to the sensor  
-returns: a positive number if it's valid or -1 in case of errors  
+**returns:** a positive number if it's valid or -1 in case of errors  
 
-#### SpeedActuator.java
-it extends SocketActuator and allows to set speed of a robot  
-> ```public SpeedActuator(String parent, String name, String address, int port)``` constructor  
+### SpeedActuator.java
+
+It extends SocketActuator and allows to set speed of a robot.  
+
+```public SpeedActuator(String parent, String name, String address, int port)```
+
+Constructor.  
+
 parent  -> name of robot  
 name -> name of actuator  
 address -> address of the server  
 port -> server's port  
-> ```public void act(Map map)``` checks if map is valid and then sends request at the robot  
 
-The following classes doesn't take part of library, there are in _/opt/morseLab/test_toml/robotsimulation_.
-#### Robot.java
-it represents a robot, its attributes are sensors and actuators  
-> ```public Robot(String _name)``` constructor, check if _address_ and _port_ are correct in sensors' and actuators' parameters  
+```public void act(Map map)```
+
+Checks if map is valid and then sends request at the robot.  
+
+The following classes are not part of the library. They are in _/opt/morseLab/test_toml/robotsimulation_.
+
+### Robot.java
+
+It represents a robot, its attributes are sensors and actuators.  
+
+```public Robot(String _name)```
+
+Constructor, check if _address_ and _port_ are correct in sensors' and actuators' parameters  
+
 _name -> robot's name  
-> ```public void run()``` initializes sensors and actuators  
-> ```class PoseSensorListener``` inner class, it implements SensorListener  
-> ```class IrSensorListener``` inner class, it implements SensorListener  
-> ```class DistanceSensorListener``` inner class, it implements SensorListener  
 
-#### RobotSimulation.java
-it contains main method  
-> ```public RobotSimulation()``` constructor, it creates a robot instance  
-> ```public void run()``` it starts robot's activity  
-> ```public static void main(String[] args)``` it starts a new simulation  
+```public void run()```
+
+Initializes sensors and actuators.  
+
+```class PoseSensorListener```
+
+Inner class, it implements SensorListener.  
+
+```class IrSensorListener```
+
+Inner class, it implements SensorListener.  
+
+```class DistanceSensorListener``` inner class, it implements SensorListener  
+
+### RobotSimulation.java
+
+It contains main methods  
+
+```public RobotSimulation()```
+
+Constructor, it creates a robot instance.  
+
+```public void run()```
+
+It starts robot's activity.  
+
+```public static void main(String[] args)```
+
+It starts a new simulation.  
+
 args -> command line arguments  
 
 # Python
-#### robotController.py
-This simple example shows how to control a robot  from Python, it uses _pymorse_ module and allows to get sensor measurements and control an actuator. If the simulation and this script are run on different machines, remember to set IP address and port number of the machine where the simulation is running, for example ```with Morse('192.168.1.3', 4000) as simu:```.  
+
+### robotController.py
+
+This simple example shows how to handle a robot from Python. It uses the _pymorse_ module and allows to get sensor measurements and control an actuator.
+
+If the simulation and this script are run on different machines, remember to set IP address and port number of the machine where the simulation is running, for example ```with Morse('192.168.1.3', 4000) as simu:```.
+  
 Find more informations about _pymorse_ [here](https://www.openrobots.org/morse/doc/latest/pymorse.html).
