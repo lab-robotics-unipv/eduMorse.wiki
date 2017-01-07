@@ -21,7 +21,7 @@ if the machine is the same one of the simulation, otherwise substitute _localhos
 
 For more information on how to use Telnet to interact with a MORSE simulation, check on [MORSE site](http://www.openrobots.org/morse/doc/1.4/user/beginner_tutorials/tutorial.html#control-the-simulation-with-services).
 
-#### Middleware
+### Middleware
 
 MORSE supports several middlewares for streaming data during a simulation. They are _socket_, _ROS_, _YARP_, _Pocolibs_.
 
