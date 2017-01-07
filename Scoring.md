@@ -41,7 +41,17 @@ Useful parameters include:
 
 The first parameter can't be passed with the TOML file and it's the name of a simulation as in the layer. _score.py_ has the same function of _layer.py_ to find the path from the name of the simulation. To find the TOML file (its name represents the name of the game as _tutorial.toml_), _score.py_ needs the path of _g.toml_, where the name of the configuration file is set.
 
-The score is calculated by the formula: _initial score + k * time + sum(n * p)_, where k is a constant, n is the number of collisions, p is the penalty associated to the hit object. The constant _k_, the initial score are setted in the TOML  file that defines the characteristics of a game, otherwise their default values are: k = 0, initial score = 0.
+The score is calculated by the formula:
+
+> initial score + k * time + sum(n * p)
+
+where
+
+* k is a constant
+* n is the number of collisions
+* p is the penalty associated to the hit object.
+
+The value of _k_ and the initial score can be set in the TOML file that defines the characteristics of a simulation, otherwise their default values are: k = 0, initial score = 0.
 
 If a robot collides with an object whose stop value set to true, all its components (sensors and actuators) are deactivated with ```stopRobot(simu, robot)``` function. If a robot reaches zero points and a _stop_ flag is set to true, it's also stopped. The flag can be set in the TOML file as the constant _k_, its default value is false. A stop flag set to true is useful to automatically terminate the simulation after the object is reached, which is usually a target object.
 
