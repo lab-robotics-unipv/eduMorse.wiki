@@ -5,137 +5,158 @@ Now only Infrared Proximity, Pose and Proximity are supported in the libraries, 
 
 SCons tool is used to create _libcBindings.a_ static library. If installation doesn't work well, SConstruct file is in _cBindings_ folder to generate the library (type in a terminal ```scons``` and then ```scons -c```). This library allows to use JSON format to interchange data with available sensors.
 
-#### cJSON.c
+### cJSON.c
 
 [JSON parser](https://github.com/DaveGamble/cJSON) in c, it's part of a Github project  
 
-```const char *cJSON_GetErrorPtr(void)``` for analysing failed parses, this returns a pointer to the parse error  
 
-```static int cJSON_strcasecmp(const char *s1, const char *s2)``` compare two strings  
+### morse.c
 
-```static char *cJSON_strdup(const char *str)``` duplicate a string  
+Allows to collect data from supported actuators and sensors.
 
-> ```void cJSON_InitHooks(cJSON_Hooks *hooks)``` supply malloc, realloc and free functions to cJSON  
-> ```static cJSON *cJSON_New_Item(void)``` internal constructor  
-> ```void cJSON_Delete(cJSON *c)``` delete a cJSON structure  
-> ```static const char *parse_number(cJSON *item, const char *num)``` parse the input text to generate a number and populate the result into item  
-> ```static char *print_number(cJSON *item, printbuffer *p)``` render the number nicely from the given item into a string  
-> ```static unsigned parse_hex4(const char *str)``` parse a string into a hexadecimal value  
-> ```static const char *parse_string(cJSON *item, const char *str)``` parse the input text into an unescaped cstring and populate item  
-> ```static char *print_str_ptr(const char *str, printbuffer *p)``` render the cstring provided to an unescaped version that can be printed  
-> ```static char *print_string(cJSON *item, printbuffer *p)``` invoke print_str_ptr (which is useful) on an item  
-> ```static const char *skip(const char *in)``` utility to jump whitespace and cr/lf  
-> ```cJSON *cJSON_ParseWithOpts(const char *value, const char **return_parse_end, int require_null_terminated)``` parse an object, create a new root and populate  
-> ```cJSON *cJSON_Parse(const char *value)``` default options for cJSON_Parse  
-> ```char *cJSON_Print(cJSON *item)``` render a cJSON entity to text for transfer/storage  
-> ```char *cJSON_PrintUnformatted(cJSON *item)``` render a cJSON entity to text for transfer/storage without any formatting  
-> ```char *cJSON_PrintBuffered(cJSON *item, int prebuffer, int fmt)``` render a cJSON entity to text using a buffered strategy, prebuffer is a guess at the final size, guessing well reduces reallocation, fmt=0 gives unformatted, fmt=1 gives formatted  
-> ```static const char *parse_value(cJSON *item, const char *value)``` parse core, when encountering text process appropriately  
-> ```static char *print_value(cJSON *item, int depth, int fmt, printbuffer *p)``` render a value to text  
-> ```static const char *parse_array(cJSON *item, const char *value)``` build an array from input text  
-> ```static char print_array(cJSON *item, int depth, int fmt, printbuffer *p)``` render an array to text  
-> ```static const char *parse_object(cJSON *item, const char *value)``` build an object from the text  
-> ```static char print_object(cJSON *item, int depth, int fmt, printbuffer *p)``` render an object to text  
-> ```int cJSON_GetArraySize(cJSON *array)``` get array size/array item/object item    
-> ```cJSON cJSON_GetArrayItem(cJSON *array, int item)```  
-> ```cJSON *cJSON_GetObjectItem(cJSON *object, const char *string)```  
-> ```static void suffix_object(cJSON *prev, *cJSON item)``` utility for array list handling  
-> ```static cJSON *create_reference(cJSON *item)``` utility for handling references  
-> ```void cJSON_AddItemToArray(cJSON *array, cJSON *item)``` add item to array/object  
-> ```void cJSON_AddItemToObject(cJSON *object, const char *string, cJSON *item)```  
-> ```void cJSON_AddItemToObjectCS(cJSON *object, const char *string, cJSON *item)```  
-> ```void cJSON_AddItemReferenceToArray(cJSON *array, cJSON *item)```  
-> ```void cJSON_AddItemReferenceToObject(cJSON *object, const char *string, cJSON *item)```  
-> ```cJSON *cJSON_DetachItemFromArray(cJSON *array, int which)``` detach/delete item from array/object  
-> ```void cJSON_DeleteItemFromArraycJSON *array, int which)```  
-> ```cJSON *cJSON_DetachItemFromObject(cJSON *object, const char *string)```  
-> ```void cJSON_DeleteItemFromObject(cJSON *object, const char *string)```  
-> ```void cJSON_InsertItemInArray(cJSON *array, int which, cJSON *newitem)``` replace array/object items with new ones  
-> ```void cJSON_ReplaceItemInArray(cJSON *array, int which, cJSON *newitem)```  
-> ```void cJSON_ReplaceItemInObject(cJSON *object, const char *string, cJSON *newitem)```  
-> ```cJSON *cJSON_Duplicate(cJSON *item, int recurse)``` duplication  
-> ```void *cJSON_Minify(char *json)``` remove unnecessary characters  
+* `int setSpeed(FILE *sock, char *parent, char *name, double v, double w)`
 
-#### morse.c
-allows to collect data from supported actuators and sensors  
-> ```int setSpeed(FILE *sock, char *parent, char *name, double v, double w)``` set speed of the robot, the actuator type is MotionVW  
+Set speed of the robot, the actuator type is MotionVW.  
+
 sock -> FILE representing socket  
 parent  -> name of robot  
 name -> name of actuator  
 v -> linear speed  
 w -> angular speed  
-returns: 1 in case of success, -1 in case of errors  
-> ```int getPose(FILE *sock, char *parent, char *name, Pose *pose)``` get pose sensor data  
+**returns:** 1 in case of success, -1 in case of errors  
+
+* `int getPose(FILE *sock, char *parent, char *name, Pose *pose)`
+
+Get pose sensor data.  
+  
 sock -> FILE representing socket  
 parent  -> name of robot  
 name -> name of actuator  
 pose -> pose sensor, Pose struct instance  
-returns: 1 if data are collect correctly, -1 in case of errors  
-> ```void freePose(Pose *pose)``` free pointer to structure Pose  
-> ```int getIR(FILE *sock, char *parent, char *name, irMeas *irM)``` get Infrared Proximity sensor data  
+**returns:** 1 if data are collect correctly, -1 in case of errors  
+
+* `void freePose(Pose *pose)`
+
+Free pointer to structure Pose.  
+  
+* `int getIR(FILE *sock, char *parent, char *name, irMeas *irM)`
+
+Get Infrared Proximity sensor data  
 sock -> FILE representing socket  
 parent  -> name of robot  
 name -> name of actuator  
 irM -> IR sensor, irMeas struct instance  
-returns: 1 if data are collect correctly, -1 in case of errors  
-> ```void freeIR(irMeas *irM)``` free pointer to structure irMeas  
-> ```int getProx(FILE *sock, char *parent, char *name, proxMeas *proxM)``` get Proximity sensor data  
+**returns:** 1 if data are collect correctly, -1 in case of errors  
+
+* `void freeIR(irMeas *irM)`
+
+Free pointer to structure irMeas.  
+
+* `int getProx(FILE *sock, char *parent, char *name, proxMeas *proxM)`
+
+Get Proximity sensor data.  
+
 sock -> FILE representing socket  
 parent  -> name of robot  
 name -> name of actuator  
 proxM -> proximity sensor, proxMeas struct instance  
-returns: 1 if data are collect correctly, -1 in case of errors  
-> ```void freeProx(proxMeas *proxM)``` free pointer to structure proxMeas  
-> ```int parsePoseJson(char *json, Pose *pose)``` parses Pose data  
+**returns:** 1 if data are collect correctly, -1 in case of errors  
+
+* `void freeProx(proxMeas *proxM)`
+
+Free pointer to structure proxMeas.  
+
+* `int parsePoseJson(char *json, Pose *pose)`
+
+Parses Pose data.  
+
 json -> string to be parsed  
 pose -> pose struct  
-returns: 1 if data are parsed correctly, -1 in case of errors  
-> ```int insertPose(char *type, double val, Pose *pose)``` fills struct fields  
+**returns:** 1 if data are parsed correctly, -1 in case of errors  
+
+* `int insertPose(char *type, double val, Pose *pose)`
+
+Fills struct fields.  
+
 type -> field of the struct  
 val -> value to insert  
 pose -> pose struct  
-returns: 1 if data entry is ok, otherwise -1  
-> ```int parseIrJson(char *json, irMeas *irM)``` parses IR data  
+**returns:** 1 if data entry is ok, otherwise -1  
+
+* `int parseIrJson(char *json, irMeas *irM)`
+
+Parses IR data.  
+
 json -> string to be parsed  
 irM -> irMeas struct  
-returns: 1 if data are parsed correctly, -1 in case of errors  
-> ```int insertIr(cJSON *JS, irMeas *irM)``` fills struct fields  
+**returns:** 1 if data are parsed correctly, -1 in case of errors  
+
+* `int insertIr(cJSON *JS, irMeas *irM)`
+
+Fills struct fields.  
+
 JS -> cJSON struct  
 irM -> irMeas struct  
-returns: 1 if data entry is ok, otherwise -1  
-> ```int parseProxJson(char *json, proxMeas *proxM)``` parses Proximity data  
+**returns:** 1 if data entry is ok, otherwise -1  
+
+* `int parseProxJson(char *json, proxMeas *proxM)`
+
+Parses Proximity data.  
+
 json -> string to be parsed  
 proxM -> proxMeas struct  
-returns: 1 if data are parsed correctly, -1 in case of errors  
-> ```int insertProx(cJSON *JS, proxMeas *prox)``` fills struct fields  
+**returns:** 1 if data are parsed correctly, -1 in case of errors  
+
+* `int insertProx(cJSON *JS, proxMeas *prox)`
+
+Fills struct fields.  
+
 JS -> cJSON struct  
 prox -> proxMeas struct  
-returns: 1 if data entry is ok, otherwise -1  
-> ```proxObject *parseNear(cJSON *JS, int *n)``` utility for _insertProx_ function  
+**returns:** 1 if data entry is ok, otherwise -1  
+
+* `proxObject *parseNear(cJSON *JS, int *n)`
+
+Utility for _insertProx_ function.  
  
-#### socket.c
-allows to use socket connection  
-> ```int server_doSock(int serverport, int n)``` opens a socket for listening incoming connections  
+### socket.c
+
+Allows to use socket connection.  
+
+* `int server_doSock(int serverport, int n)`
+
+Opens a socket for listening incoming connections.  
+
 serverport -> port to bind  
 n -> length of the queue of incoming connections  
-returns: the created socket or -1 in case of errors  
-> ```int client_doSock(char *address, int serverport)``` opens a socket to talk with a server  
+**returns:** the created socket or -1 in case of errors  
+
+* `int client_doSock(char *address, int serverport)`
+
+Opens a socket to talk with a server.  
+
 address -> address of the server  
 serverport -> server's port  
-returns: the created socket or -1 in case of errors  
+**returns:** the created socket or -1 in case of errors  
 
-#### main.c (_/opt/morseLab/test_toml_)
-main.c is an example of the use of C library. Set the address and the port for the socket communication, then open the communication with _client_doSock_ function.
+### main.c (_/opt/morseLab/test_toml_)
+
+`main.c` is an example of the use of C library. Set the address and the port for the socket communication, then open the communication with _client_doSock_ function.
 
 # Java
+
 Java library _sensorActuators.jar_ has been created using NetBeans IDE 8.1 with JDK 1.8.0_91.  
 
 #### Actuator.java
-interface that defines actuators' task  
+
+Interface that defines actuators' task  
+
 > ```void act(Map map)```
 
 #### DistanceSensor.java
-this class represents Proximity sensor, it extends JsonSocketSensor  
+
+This class represents Proximity sensor, it extends JsonSocketSensor.  
+
 >``` public DistanceSensor(String parent, String name, String address, int port)``` constructor  
 parent  -> name of robot  
 name -> name of actuator  
