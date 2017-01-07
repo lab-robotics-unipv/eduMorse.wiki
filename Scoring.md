@@ -30,15 +30,20 @@ There is also the possibility to use the layer without sending messages to _scor
 
 ### score.py
 
-_score.py_, as collision script, only works if a simulation is running. In fact it takes robots' names from the simulation and it initially gives a score of 100 points to each robot. The script also records a timestamp at the beginning of its execution, to count scoring based on time. Collisions can affect the score of a robot with messages sent from _layer.py_. Score script is connected via socket to _server.py_: it begins its execution after the 'Start' message of the server. After that communication with server is opened, _score.py_ sends its name to it, as the other clients.
+_score.py_, as collision script, only works if a simulation is running. In fact, it obtains robots' names from the simulation and by default it gives an initial score of 100 points to each robot, if not otherwise specified in the simulation configuration file. The script also records a timestamp at the beginning of its execution, to take into account the time for the score. Collisions that affect the score of a robot are received from _layer.py_. The script is connected via socket to _server.py_: it begins its execution after the 'Start' message of the server. After that the communication with the server is opened, _score.py_ sends its name to it, as the other clients.
 
-Parameters, except the first one, can be passed at the script with the TOML file that configures the characteristics of a game (see _tutorial.toml_) or they can be set when the script is launched. If they are set in both ways, the second ones are that taken into account. Parameters are: time of the simulation to consider, expressed as an integer number and in seconds, and 2 boolean values. The first value allows to calculate scoring until time runs out, the second value allows to calculate scoring until a robot reaches zero points.
+Parameters, except the first one, can be configured through the TOML file that configures the characteristics of a game (see _tutorial.toml_ for an example) or they can be set when the script is launched. If they are set in both ways, the second ones are that taken into account.
+
+Useful parameters include:
+
+* time of the simulation to consider, expressed as an integer number and in seconds;
+* score accounting options; they are 2 boolean values; the first value allows to calculate scoring until time runs out, the second value allows to calculate scoring until a robot reaches zero points.
 
 The first parameter can't be passed with the TOML file and it's the name of a simulation as in the layer. _score.py_ has the same function of _layer.py_ to find the path from the name of the simulation. To find the TOML file (its name represents the name of the game as _tutorial.toml_), _score.py_ needs the path of _g.toml_, where the name of the configuration file is set.
 
-Score is calculated by the formula: _initial score + k * time + sum(n * p)_, where k is a constant, n is the number of collisions, p is the penalty associated to the hit object. The constant _k_, the initial score are setted in the TOML  file that defines the characteristics of a game, otherwise their default values are: k = 0, initial score = 0.
+The score is calculated by the formula: _initial score + k * time + sum(n * p)_, where k is a constant, n is the number of collisions, p is the penalty associated to the hit object. The constant _k_, the initial score are setted in the TOML  file that defines the characteristics of a game, otherwise their default values are: k = 0, initial score = 0.
 
-If a robot collides with an object with the stop value set to true, all its components (sensors and actuators) are deactivated with ```stopRobot(simu, robot)``` function. If a robot reaches zero points and a _stop_ flag is set to true, it's also stopped. The flag can be set in the TOML file as the constant _k_, its default value is false.  
+If a robot collides with an object whose stop value set to true, all its components (sensors and actuators) are deactivated with ```stopRobot(simu, robot)``` function. If a robot reaches zero points and a _stop_ flag is set to true, it's also stopped. The flag can be set in the TOML file as the constant _k_, its default value is false. A stop flag set to true is useful to automatically terminate the simulation after the object is reached, which is usually a target object.
 
 ### Output of score.py
 
