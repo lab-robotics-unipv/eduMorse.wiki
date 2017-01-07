@@ -7,7 +7,9 @@ SCons tool is used to create _libcBindings.a_ static library. If installation do
 
 ### cJSON.c
 
-[JSON parser](https://github.com/DaveGamble/cJSON) in c, it's part of a Github project  
+[JSON parser](https://github.com/DaveGamble/cJSON) in c, it's part of a Github project.  
+
+A list of functions that can be used to parse JSON data is provided [here](https://github.com/danieledema/eduMorse/wiki/cJSON-function-list).
 
 
 ### morse.c
