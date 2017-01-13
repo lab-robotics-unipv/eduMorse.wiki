@@ -12,7 +12,7 @@ $ chmod +x edumorseCreate.sh
 $ ./edumorseCreate.sh projectName
 ```
 
-The script needs as argument the name of the project to create. The project folder has the same name of the project and inside it there are the same files of `/opt/morseLab/test_toml`. Characteristics of the simulation can be changed  by editing the configuration file `g.toml` in the project folder. The project folder is created in the same directory of the execution of the script.
+The script needs as argument the name of the project to create. The project folder has the same name of the project and inside it there are the same files of `/opt/eduMorse/project_template`. Characteristics of the simulation can be changed  by editing the configuration file `simulation.toml` in the project folder. The project folder is created in the same directory of the execution of the script.
 
 # Running the simulation
 
