@@ -58,7 +58,7 @@ Time and scoring related parameters:
 
 Configuration of the objects involved in collisions
 
-For each object, the following parameters can be specified:
+For each object, the following optional parameters can be specified:
 
 * `obj` : name of the object;
 * `score` : score assigned to the object;
