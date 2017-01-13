@@ -6,13 +6,13 @@ It's in the project folder.
 
 The simulation has the following parameters:
 
-* `name` : a string representing the name of the TOML file that defines the rules of the simulation; the name must be specified without extension (which must be `.toml`); the file can be in the same directory of the project or in `opt/morseLab/games`;
+* `name` : a string representing the name of the TOML file that defines the rules of the simulation; the name must be specified without extension (which must be `.toml`); the file can be in the same directory of the project or in `/opt/eduMorse/games`;
 * `fastmode` : defines the rendering method used by MORSE; if it is `true`, MORSE switches to a simpler rendering method (called _wireframe_) which leads to much faster performance;
 
 For each robot involved in the simulation, the following parameters are required (repeat for each robot):
 
 * `name` : an unique name associated to the robot;
-* `file` : filename of the TOML configuration file that contains the specifications of the robot; it must be specified without file extension; the file can be in the project directory or into `opt/morseLab/games/robots`
+* `file` : filename of the TOML configuration file that contains the specifications of the robot; it must be specified without file extension; the file can be in the project directory or into `/opt/eduMorse/games/robots`
 
 The `camera_position` parameter specifies which robot holds the camera; only one camera is allowed in each simulation. The camera shows images within a box. Its parameters are:
 
@@ -24,13 +24,13 @@ The `camera_position` parameter specifies which robot holds the camera; only one
 
 * `numrobot` : the number of robots allowed in the simulation
 * `numobject` : the number of objects allowed in the simulation
-* `map` : the name of blend file of the map, without extension; the file can be in the same directory of the project or in `/opt/morseLab/games/maps`
+* `map` : the name of blend file of the map, without extension; the file can be in the same directory of the project or in `/opt/eduMorse/games/maps`
 * `actuators` : list of types of actuators allowed in the simulation
 * `sensors` : list of types of sensors allowed in the simulation
 
 For every object included in the simulation:
 
-* `file` : name of the blend file of the object; type it without extension; the file can be in the same directory of the project or in `/opt/morseLab/games/objects`
+* `file` : name of the blend file of the object; type it without extension; the file can be in the same directory of the project or in `/opt/eduMorse/games/objects`
 * `name` : unique label given to an object
 * `x`, `y`, `z` : 3D position of the object in the map  
 * optional object properties
@@ -49,12 +49,20 @@ Robot positions (for each robot):
 
 Time and scoring related parameters:
 
-* `timeSimu` : time of the simulation taken into account by score.py
-* `scoreZero` : continue to calculate scoring until a robot reaches zero points
-* `endTime` : continue to calculate scoring until time runs out  
+* `totalTime` : time of the simulation taken into account by score.py
+* `scoreUntilZeroPoints` : continue to calculate scoring until a robot reaches zero points
+* `scoreUntilNoTime` : continue to calculate scoring until time runs out  
 * `k` : constant multiplied by the time in score count; it can be zero, positive or negative and its default value is zero
 * `initialScore` : initial score of the robots, its default value is 0
 * `stopFlag` : if it's set to true the lowest score for the robots is zero and a robot with zero points is stopped, its default value is false
+
+Configuration of the objects involved in collisions
+
+For each object, the following parameters can be specified:
+
+* `obj` : name of the object;
+* `score` : score assigned to the object;
+* `stop` : if a robot collides an object with the stop value set to true, it can't move in the map.
 
 # Configuration of each robot
 
@@ -66,6 +74,11 @@ For each actuator:
 
 * `id` : unique name of the actuator as a string; can not contain the special character `.` (dot) in the name
 * `type` : type of the actuator  
+
+Optional:
+
+* `x`, `y`, `z` : 3D position of the actuator on the robot
+* `p`, `q`, `r` : rotational position of the actuator on the robot
 
 Robot.actuators.properties (optional):
 
@@ -86,13 +99,3 @@ The collision sensor is defined by the following parameters:
 
 * `x`, `y`, `z` : dimensions of collision sensor (it's already added at the robot), set them to surround the body of the robot
 * `zTran` : z axis position of the sensor, use it to translate the sensor up or down along the robot  
-
-# Configuration of the objects involved in collisions
-
-This configuration file has to be present in the project folder.
-
-For each object, the following parameters can be specified:
-
-* `obj` : name of the object;
-* `score` : score assigned to the object;
-* `stop` : if a robot collides an object with the stop value set to true, it can't move in the map.
