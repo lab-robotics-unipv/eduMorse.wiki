@@ -10,7 +10,7 @@ The following schema summarizes the scripts and processes.
 
 This script counts collisions between robots and objects.
 
-The function `addCollisionToRobot(robot, s)` in `default.py` adds to each robot a collision sensor to make it sensible to impacts with objects. **No other sensors or actuators can have `collision` as name**.
+The function `addEduMorseDefaultCollisionToRobot(robot, s)` in `default.py` adds to each robot a collision sensor to make it sensible to impacts with objects. **No other sensors or actuators can have `eduMorse_default_collision_sensor` as name**.
 
 The collision sensor surrounds the body of the robot. Its interface is socket. In the robot TOML configuration file, some parameters can be used to customize the collision sensor depending on the specific robot geometry and size, to fit the sensor at the body of the robot. While configuring the position of the collision sensor, be careful to set a height that is sufficiently high to elevate the sensor enough from the ground, otherwise the floor may generate spurious collisions. After the setting of the scale of collision sensor, run the simulation and see if the sensor covers the robot in the right way.
 
@@ -20,26 +20,26 @@ Multiple collisions are allowed. Whenever a collision is detected, the event is 
 
 ### layer.py
 
-The script allows the communication between `collision.py` and `score.py`. In particular `collision.py` opens a socket towards `layer.py`, the layer does the same towards `score.py`. When a collision occurs, the score of the robot changes as a consequence. A TOML file (`l.toml`) configures which objects will take effect on the score if a robot collides against them. That configuration file also gives the scoring parameters associate to each object, which can be positive or negative.
+The script allows the communication between `collision.py` and `score.py`. In particular `collision.py` opens a socket towards `layer.py`, the layer does the same towards `score.py`. When a collision occurs, the score of the robot changes as a consequence. A TOML file (`tutorial.toml`) configures which objects will take effect on the score if a robot collides against them. That configuration file also gives the scoring parameters associate to each object, which can be positive or negative.
 
-The script requires a mandatory parameter, which is the name of a simulation. In this way, `layer.py` can find the name of the folder where `l.toml` is located. With `findSimuPath(simuName)` function, the layer searches in the `config` file into `.morse` folder (this is an hidden folder in the user's home). This file contains the name of each simulation, created on the machine, and the path associated with the simulation, where `g.toml` and `l.toml` are present.
+The script requires a mandatory parameter, which is the name of a simulation. In this way, `layer.py` can find the name of the folder where `tutorial.toml` is located. With `findSimuPath(simuName)` function, the layer searches in the `config` file into `.morse` folder (this is an hidden folder in the user's home). This file contains the name of each simulation, created on the machine, and the path associated with the simulation, where `simulation.toml` is present. In `simulation.toml` there is the name of the file that specifies the rules (in this case `tutorial.toml`).
 
 When `layer.py` receives a message from `collision.py`, it checks if the object is present within the configuration file. If so, the layer communicates to the score script the name of the robot, the scoring and the stop value associated with the object. If the received list of objects contains more than one object, `layer.py` counts the total score and the stop value of all the objects in the list and sends to the scoring script only one message. The message contains robot's name, the score and the boolean value are separated by a dot (`.`); there is an EOT character at the end of each message.
 
-There is also the possibility to use the layer without sending messages to `score.py`, even if a collision occurred. To do it, modify `l.toml`: leave only the `[layer]` section and don't specify any object, otherwise leave blank the file. In this way scoring is only based on the initial score and on a constant, that multiplies the time, because layer doesn't communicate anything to `score.py`.
+There is also the possibility to use the layer without sending messages to `score.py`, even if a collision occurred. To do it, modify `tutorial.toml`: don't specify any object in the 'score' section. In this way scoring is only based on the initial score and on a constant, that multiplies the time, because layer doesn't communicate anything to `score.py`.
 
 ### score.py
 
 `score.py`, as collision script, only works if a simulation is running. In fact, it obtains robots' names from the simulation and by default it gives an initial score of 100 points to each robot, if not otherwise specified in the simulation configuration file. The script also records a timestamp at the beginning of its execution, to take into account the time for the score. Collisions that affect the score of a robot are received from `layer.py`. The script is connected via socket to `server.py`: it begins its execution after the 'Start' message of the server. After that the communication with the server is opened, `score.py` sends its name to it, as the other clients.
 
-Parameters, except the first one, can be configured through the TOML file that configures the characteristics of a game (see `tutorial.toml` for an example) or they can be set when the script is launched. If they are set in both ways, the second ones are that taken into account.
+Parameters, except the first one, can be configured through the TOML file that configures the characteristics of a simulation (see `tutorial.toml` for an example) or they can be set when the script is launched. If they are set in both ways, the second ones are that taken into account.
 
 Useful parameters include:
 
 * time of the simulation to consider, expressed as an integer number and in seconds;
 * score accounting options; they are 2 boolean values; the first value allows to calculate scoring until time runs out, the second value allows to calculate scoring until a robot reaches zero points.
 
-The first parameter can't be passed with the TOML file and it's the name of a simulation as in the layer. `score.py` has the same function of `layer.py` to find the path from the name of the simulation. To find the TOML file (its name represents the name of the game as `tutorial.toml`), `score.py` needs the path of `g.toml`, where the name of the configuration file is set.
+The first parameter can't be passed with the TOML file and it's the name of a simulation as in the layer. `score.py` has the same function of `layer.py` to find the path from the name of the simulation. To find the TOML file (where there are defined the rules of a simulation, for example`tutorial.toml`), `score.py` needs the path of `simulation.toml`, where the name of the configuration file is set.
 
 The score is calculated by the formula:
 
