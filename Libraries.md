@@ -1,6 +1,6 @@
-C and Java libraries to communicate with specific actuators and sensors of a robot in a simulation session are available. they can be found in _/opt/morseLab/libraries_.
+C and Java libraries to communicate with specific actuators and sensors of a robot in a simulation session are available. they can be found in _/opt/eduMorse/libraries_.
 
-For Python there is an example script in _/opt/morseLab/test_toml_.  
+For Python there is an example script in _/opt/eduMorse/project_template_.  
 
 At the time of this writing, the libraries support Infrared Proximity, Pose and Proximity are supported in the libraries. There is also the possibility to set the speed of the robot using as actuator MotionVW.
 
@@ -146,9 +146,9 @@ address -> address of the server
 serverport -> server's port  
 **returns:** the created socket or -1 in case of errors  
 
-### main.c (_/opt/morseLab/test_toml_)
+### robot_template.c (_/opt/eduMorse/project_template_)
 
-`main.c` is an example of the use of C library. Set the address and the port for the socket communication, then open the communication with _client_doSock_ function.
+`robot_template.c` is an example of the use of C library. Set the address and the port for the socket communication, then open the communication with _client_doSock_ function.
 
 # Java
 
@@ -262,7 +262,7 @@ port -> server's port
 Sends a request to an actuator.  
 
 request -> request to the actuator  
-returns: a string or an IOException  
+**returns:** a string or an IOException  
 
 * ```protected int isValid(String resp, String req)```
 
@@ -270,7 +270,7 @@ Checks if answer from the actuator is valid or not.
 
 resp -> actuator's answer  
 req -> request to the actuator  
-**returns:* a positive number if it's valid or -1 in case of errors  
+**returns:** a positive number if it's valid or -1 in case of errors  
 
 * ```protected boolean messageIsValid(Map map)```
 
@@ -321,7 +321,7 @@ port -> server's port
 
 Checks if map is valid and then sends request at the robot.  
 
-The following classes are not part of the library. They are in _/opt/morseLab/test_toml/robotsimulation_.
+The following classes are not part of the library. They are in _/opt/eduMorse/project_template/java_template_.
 
 ### Robot.java
 
@@ -367,7 +367,7 @@ args -> command line arguments
 
 # Python
 
-### robotController.py
+### robot_template.py
 
 This simple example shows how to handle a robot from Python. It uses the _pymorse_ module and allows to get sensor measurements and control an actuator.
 
