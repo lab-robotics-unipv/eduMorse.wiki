@@ -37,7 +37,7 @@ Parameters, except the first one, can be configured through the TOML file that c
 Useful parameters include:
 
 * time of the simulation to consider, expressed as an integer number and in seconds;
-* score accounting options; they are 2 boolean values; the first value allows to calculate scoring until time runs out, the second value allows to calculate scoring until a robot reaches zero points.
+* score accounting options; it's a string value; the first option `stopWhenNoTime` allows to calculate scoring until time runs out, the second option `stopWhenZeroPoints` allows to calculate scoring until a robot reaches zero points.
 
 The first parameter can't be passed with the TOML file and it's the name of a simulation as in the layer. `score.py` has the same function of `layer.py` to find the path from the name of the simulation. To find the TOML file (where there are defined the rules of a simulation, for example`tutorial.toml`), `score.py` needs the path of `simulation.toml`, where the name of the configuration file is set.
 
