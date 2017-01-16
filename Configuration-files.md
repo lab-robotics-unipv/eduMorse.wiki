@@ -32,7 +32,8 @@ For every object included in the simulation:
 
 * `file` : name of the blend file of the object; type it without extension; the file can be in the same directory of the project or in `/opt/eduMorse/games/objects`
 * `name` : unique label given to an object
-* `x`, `y`, `z` : 3D position of the object in the map  
+* `x`, `y`, `z` : 3D position of the object in the map (optional)
+* `p`, `q`, `r` : rotational position of the object in the map (optional)
 * optional object properties
 ** `label` : the name of the object
 ** `object` : if `true`, the object is set to be interactive  
@@ -50,8 +51,9 @@ Robot positions (for each robot):
 Time and scoring related parameters:
 
 * `totalTime` : time of the simulation taken into account by score.py
-* `scoreUntilZeroPoints` : continue to calculate scoring until a robot reaches zero points
-* `scoreUntilNoTime` : continue to calculate scoring until time runs out  
+* `simulationStopMode` : there are two allowed values to decide when the simulation must be stopped
+** `stopWhenZeroPoints` : continue to calculate scoring until a robot reaches zero points
+** `stopWhenNoTime` : continue to calculate scoring until time runs out  
 * `k` : constant multiplied by the time in score count; it can be zero, positive or negative and its default value is zero
 * `initialScore` : initial score of the robots, its default value is 0
 * `stopFlag` : if it's set to true the lowest score for the robots is zero and a robot with zero points is stopped, its default value is false
