@@ -6,8 +6,9 @@ First of all a client must create a socket, in the example clients are written i
 ### Communication protocol
 All the messages between the clients and the server must comply to JSON format.  
 After that the connection with server is opened, a client must communicate its name, that is the name of the robot. Other messages can be sent only after that server communicates to all the clients the initial message _Start_. Until all clients are not connected, communication can't start. Attention: _score.py_ is also a client and its name is _SCORE_.  
-Messages must be made of 2 parts: the name of receiver, then the text of the message. For example if the receiver is _robot_ and the text is _Hello Robot_, the message is ```{'robot' : 'Hello Robot'}```.  
-In robot.py and robot2.py are used some functions to send and receive messages and to check if there are unread messages in the socket, if you program in Python language these functions can be simply imported and then used: at the top of the script of a new client type ```import socketComm``` and for example use ```socketComm.send(message, socket)``` to indicate _send(message, socket)_ function. These functions already encode or decode the message in JSON format.  
+Messages must be made of 2 parts: the name of receiver, then the text of the message. For example if the receiver is _robot_ and the text is _Hello Robot_, the message is ```{'robot' : 'Hello Robot'}```.
+
+In _robot.py_ and _robot2.py_ are used some functions to send and receive messages and to check if there are unread messages in the socket, if you program in Python language these functions can be simply imported and then used: at the top of the script of a new client type ```import socketComm``` and for example use ```socketComm.send(message, socket)``` to indicate _send(message, socket)_ function. These functions already encode or decode the message in JSON format.  
 Each message has a final character, end of transmission (EOT) or in hexadecimal 04; this character is already added by _send_ function.  
 #### Functions that can be imported
 >```receive(conn)``` and ```messageInSocket(s)``` need as parameter the socket connection  
