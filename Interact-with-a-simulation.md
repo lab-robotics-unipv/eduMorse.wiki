@@ -25,6 +25,6 @@ For more information on how to use Telnet to interact with a MORSE simulation, c
 
 MORSE supports several middlewares for streaming data during a simulation. They are _socket_, _ROS_, _YARP_, _Pocolibs_.
 
-These interface can be set for each actuator and sensor in the TOML file relating to robots' configuration (_r.toml_).
+These interface can be set for each actuator and sensor in the TOML file relating to robots' configuration (_robot.toml_).
 
 Consult [official documentation](https://www.openrobots.org/morse/doc/stable/user/integration.html) for more information about it.
