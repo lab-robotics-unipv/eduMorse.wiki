@@ -16,7 +16,7 @@ Each message has a final character, end of transmission (EOT) or in hexadecimal 
 Messages have to respect time and length limitations.  
 In particular time limitation means that messages must be sent with a frequency that respect the maximum one allowed by the server. For example, if the allowed frequency is 2 messages per second, each message has to be sent at least 0.5 s after the previous one.  
 A message has also to respect the maximum length in bytes allowed by the server. In the previous sample message the text is the string ```'Hello Robot'```, only this part is taken into account. In other words, the name of the robot and the EOT character are not count.  
-If a message doesn't comply with this limitations, it is discarded and it is not send to the receiver.
+If a message doesn't comply with these limitations, it is discarded and it is not send to the receiver.
 
 #### Functions that can be imported
 >```receive(conn)``` and ```messageInSocket(s)``` need as parameter the socket connection  
