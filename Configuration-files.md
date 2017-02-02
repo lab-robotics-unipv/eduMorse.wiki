@@ -58,6 +58,11 @@ Time and scoring related parameters:
 * `initialScore` : initial score of the robots, its default value is 0
 * `stopFlag` : if it's set to true the lowest score for the robots is zero and a robot with zero points is stopped, its default value is false
 
+Parameters about server bandwidth:
+
+* `frequency` : maximum number of messages that can be transmitted every second
+* `length` : maximum number of bytes that the text of the message has to comply with; the name of the robot and the EOT character are not taken into account
+
 Configuration of the objects involved in collisions
 
 For each object, the following optional parameters can be specified:
