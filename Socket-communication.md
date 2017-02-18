@@ -2,7 +2,7 @@
 
 In _/opt/eduMorse/socket_ there are server.py and 2 clients (as example). The server allows to communicate between robots, they can also run on different machines. Clients must comply with a protocol, on which communication is based. Server has a sequential structure: after that the connection with robots is opened, in an infinite loop server checks the presence of messages and sends them to the robots. _server.py_ needs as parameter the name of the simulation. To run the server, launch _eduMorseRunner.py_ script.
 
-First of all a client must create a socket, in the example clients are written in Python but it's analogue in other languages, as C or Java. Server is identified by a host and a port number. If  server and client are running on the same machine host is _localhost_, otherwise host is IP number of the machine where server is running. Port number is 4001.
+First of all a client must create a socket, in the example clients are written in Python but it's analogue in other languages, as C or Java. Server is identified by a host and a port number. If  server and client are running on the same machine host is _localhost_, otherwise host is IP number of the machine where server is running. Default port number is 4001.
 
 ### Communication protocol
 All the messages between the clients and the server must comply to JSON format.  
