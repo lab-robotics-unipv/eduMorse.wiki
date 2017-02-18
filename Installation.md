@@ -1,4 +1,4 @@
-eduMorse has been successfully tested and installed on Debian-based Linux machines. The installer relies on the use of `apt-get` for installing the dependencies.
+eduMorse has been successfully tested and installed on Debian-based Linux machines. The installer relies on the use of `apt-get` for installing the dependencies and setting the environment variables.
 
 For informations about installation read [README.md](https://github.com/danieledema/eduMorse/blob/master/README.md).
 
