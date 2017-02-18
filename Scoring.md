@@ -16,7 +16,7 @@ The collision sensor surrounds the body of the robot. Its interface is socket. I
 
 Collisions are accounted for all the robots in the simulation. The core of `collision.py` is the `count` class and its function `counter(self, data)`. For each robot an instance of the class is created. When a collision occurs, the `counter` function checks if the robot is colliding again with the same object of a recent collision or if the object is different. In case the object is the same, the function checks if the robot is still colliding against it or if the collision is a new one. This control is made possible by storing the timestamp of a collision; if the difference between the current timestamp and the timestamp of the previous collision is greater than sensor's period there is a new collision. The period (1/frequency) is multiplied by a constant factor to avoid errors on floating point operations.
 
-Multiple collisions are allowed. Whenever a collision is detected, the event is communicated via socket to `layer.py`. The message sent to the layer is in JSON format and it is formed by the name of the robot that is interested by the collision, and by a list of the hit objects. An EOT (end of transmission) character is inserted at the end of the message.
+Multiple collisions are allowed. Whenever a collision is detected, the event is communicated via socket to `layer.py`. Default host is _localhost_ and default port number is 50000. The message sent to the layer is in JSON format and it is formed by the name of the robot that is interested by the collision, and by a list of the hit objects. An EOT (end of transmission) character is inserted at the end of the message.
 
 ### layer.py
 
