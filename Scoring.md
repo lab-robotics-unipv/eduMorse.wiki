@@ -26,7 +26,7 @@ The script requires a mandatory parameter, which is the name of a simulation. In
 
 When `layer.py` receives a message from `collision.py`, it checks if the object is present within the configuration file. If so, the layer communicates to the score script the name of the robot, the scoring and the stop value associated with the object. If the received list of objects contains more than one object, `layer.py` counts the total score and the stop value of all the objects in the list and sends to the scoring script only one message. The message contains robot's name, the score and the boolean value and it's encoded in JSON format; there is an EOT character at the end of each message.
 
-There is also the possibility to use the layer without sending messages to `score.py`, even if a collision occurred. To do it, modify `tutorial.toml`: don't specify any object in the 'score' section. In this way scoring is only based on the initial score and on a constant, that multiplies the time, because layer doesn't communicate anything to `score.py`.
+There is also the possibility to use the layer without sending messages to `score.py`, even if a collision occurred. To do it, modify `tutorial.toml`: don't specify the 'score' section. In this way scoring is only based on the initial score and on a constant, that multiplies the time, because layer doesn't communicate anything to `score.py`.
 
 ### score.py
 
