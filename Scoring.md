@@ -16,30 +16,23 @@ The collision sensor surrounds the body of the robot. Its interface is socket. I
 
 Collisions are accounted for all the robots in the simulation. The core of `collision.py` is the `count` class and its function `counter(self, data)`. For each robot an instance of the class is created. When a collision occurs, the `counter` function checks if the robot is colliding again with the same object of a recent collision or if the object is different. In case the object is the same, the function checks if the robot is still colliding against it or if the collision is a new one. This control is made possible by storing the timestamp of a collision; if the difference between the current timestamp and the timestamp of the previous collision is greater than sensor's period there is a new collision. The period (1/frequency) is multiplied by a constant factor to avoid errors on floating point operations.
 
-Multiple collisions are allowed. Whenever a collision is detected, the event is communicated via socket to `layer.py`. Default host is _localhost_ and default port number is 50000 (they are environment variables, see [installation](https://github.com/danieledema/eduMorse/wiki/Installation) for more informations). The message sent to the layer is in JSON format and it is formed by the name of the robot that is interested by the collision, and by a list of the hit objects. An EOT (end of transmission) character is inserted at the end of the message.
+Multiple collisions are allowed. Whenever a collision is detected, the event is communicated via socket to `controller.py`. Default host is _localhost_ and default port number is 50000 (they are environment variables, see [installation](https://github.com/danieledema/eduMorse/wiki/Installation) for more informations). The message sent to the controller is in JSON format and it is formed by the name of the robot that is interested by the collision, and by a list of the hit objects. An EOT (end of transmission) character is inserted at the end of the message.
 
-### layer.py
+### controller.py
 
-The script allows the communication between `collision.py` and `score.py`. In particular `collision.py` opens a socket towards `layer.py`, the layer does the same towards `score.py`. When a collision occurs, the score of the robot changes as a consequence. A TOML file (`tutorial.toml`) configures which objects will take effect on the score if a robot collides against them. That configuration file also gives the scoring parameters associate to each object, which can be positive or negative.
+The script calculates the scoring of each robot. A TOML file (`tutorial.toml`) configures which objects will take effect on the score if a robot collides against them. That configuration file also gives the scoring parameters associate to each object, which can be positive or negative.
 
-The script requires a mandatory parameter, which is the name of a simulation. In this way, `layer.py` can find the name of the folder where `tutorial.toml` is located. With `findSimuPath(simuName)` function, the layer searches in the `config` file into `.morse` folder (this is an hidden folder in the user's home). This file contains the name of each simulation, created on the machine, and the path associated with the simulation, where `simulation.toml` is present. In `simulation.toml` there is the name of the file that specifies the rules (in this case `tutorial.toml`).
+The script requires a mandatory parameter, which is the name of a simulation. In this way, `controller.py` can find the name of the folder where `tutorial.toml` is located. With `findSimuPath(simuName)` function, the script searches in the `config` file into `.morse` folder (this is an hidden folder in the user's home). This file contains the name of each simulation, created on the machine, and the path associated with the simulation, where `simulation.toml` is present. In `simulation.toml` there is the name of the file that specifies the rules (in this case `tutorial.toml`).
 
-When `layer.py` receives a message from `collision.py`, it checks if the object is present within the configuration file. If so, the layer communicates to the score script the name of the robot, the scoring and the stop value associated with the object. If the received list of objects contains more than one object, `layer.py` counts the total score and the stop value of all the objects in the list and sends to the scoring script only one message. The message contains robot's name, the score and the boolean value and it's encoded in JSON format; there is an EOT character at the end of each message.
+The script is connected via socket to `server.py`: after that the communication with the server is opened, `controller.py` sends its name to it, as the other clients. It begins to calculate the score of each robot after the 'Start' message of the server. These messages between `controller.py` and `server.py` is encoded in JSON format. The script records immediately after the reply of the server to calculate the time for the simulation.
 
-There is also the possibility to use the layer without sending messages to `score.py`, even if a collision occurred. To do it, modify `tutorial.toml`: don't specify the 'score' section. In this way scoring is only based on the initial score and on a constant, that multiplies the time, because layer doesn't communicate anything to `score.py`.
+When `controller.py` receives a message from `collision.py`, it checks if the object is present within the configuration file. If so, it calculate the score of the robot that hits the object. If the received list of objects contains more than one object, `controller.py` counts the total score of all the objects in the list.
+There is also the possibility to not take into account scores coming from collisions. To do it, modify `tutorial.toml`: don't specify the 'score' section. In this way scoring is only based on the initial score and on a constant, that multiplies the time.
 
-### score.py
-
-`score.py`, as collision script, only works if a simulation is running. In fact, it obtains robots' names from the simulation and by default it gives an initial score of 100 points to each robot, if not otherwise specified in the simulation configuration file. The script also records a timestamp at the beginning of its execution, to take into account the time for the score. Collisions that affect the score of a robot are received from `layer.py`. The script is connected via socket to `server.py`: it begins its execution after the 'Start' message of the server. After that the communication with the server is opened, `score.py` sends its name to it, as the other clients. These messages between `score.py` and `server.py` is encoded in JSON format.
-
-Parameters, except the first one, can be configured through the TOML file that configures the characteristics of a simulation (see `tutorial.toml` for an example) or they can be set when the script is launched. If they are set in both ways, the second ones are that taken into account.
-
-Useful parameters include:
+Useful parameters to customize the simulation include:
 
 * time of the simulation to consider, expressed as an integer number and in seconds;
 * score accounting options; it's a string value; the first option `stopWhenNoTime` allows to calculate scoring until time runs out, the second option `stopWhenZeroPoints` allows to calculate scoring until a robot reaches zero points.
-
-The first parameter can't be passed with the TOML file and it's the name of a simulation as in the layer. `score.py` has the same function of `layer.py` to find the path from the name of the simulation. To find the TOML file (where there are defined the rules of a simulation, for example`tutorial.toml`), `score.py` needs the path of `simulation.toml`, where the name of the configuration file is set.
 
 The score is calculated by the formula:
 
@@ -53,10 +46,12 @@ where
 
 The value of _k_ and the initial score can be set in the TOML file that defines the characteristics of a simulation, otherwise their default values are: k = 0, initial score = 0.
 
-If a robot collides with an object whose stop value set to true, all its components (sensors and actuators) are deactivated with `stopRobot(simu, robot)` function. If a robot reaches zero points and a _stop_ flag is set to true, it's also stopped. The flag can be set in the TOML file as the constant _k_, its default value is false. A stop flag set to true is useful to automatically terminate the simulation after the object is reached, which is usually a target object.
+If a robot sends a special message because it wants to stop, `controller.py` through the server receives the message and deactivates all its components (sensors and actuators) with `stopRobot(simu, robot)` function. If a robot reaches zero points and a _stop_ flag is set to true, it's also stopped. The flag can be set in the TOML file as the constant _k_, its default value is false. When a robot is stopped the script keeps track of the time spent from the start of the simulation.
 
-### Output of score.py
+The script communicates to `viz.py` the list of the robots and their scores every time that `viz.py` requests them. These communications are via socket and encoded in JSON format. Also in this case the default host is _localhost_ and the default port number is 50001.
 
-The script prints in a formatted output robots' names, their score and the time passed from the beginning of its execution.
+### viz.py
 
-![stampa](https://github.com/danieledema/eduMorse/blob/master/wikiImages/stampa.JPG)
+`viz.py` periodically polls the controller process by sending information requests and receiving the corresponding update. The script prints in a formatted output robots' names, their score and the time spent from the beginning of its execution.
+
+![output](https://github.com/danieledema/eduMorse/blob/master/wikiImages/output.JPG)
