@@ -50,7 +50,7 @@ Robot positions (for each robot):
 
 Time and scoring related parameters:
 
-* `totalTime` : time of the simulation taken into account by score.py
+* `totalTime` : time of the simulation taken into account by controller.py
 * `simulationStopMode` : there are two allowed values to decide when the simulation must be stopped
 ** `stopWhenZeroPoints` : continue to calculate scoring until a robot reaches zero points
 ** `stopWhenNoTime` : continue to calculate scoring until time runs out  
