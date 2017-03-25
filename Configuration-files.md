@@ -68,8 +68,7 @@ Configuration of the objects involved in collisions
 For each object, the following optional parameters can be specified:
 
 * `obj` : name of the object;
-* `score` : score assigned to the object;
-* `stop` : if a robot collides an object with the stop value set to true, it can't move in the map.
+* `score` : score assigned to the object.
 
 # Configuration of each robot
 
