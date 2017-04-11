@@ -2,7 +2,7 @@ The aim of this page is to indicate details of the simulation obtained after the
 
 ![simulation](https://github.com/danieledema/eduMorse/blob/master/wikiImages/simulation.png)
 
-To run a "tutorial" simulation use `edumorseCreate.sh` script, create a new project and then type in a terminal 
+To run a "tutorial" simulation use `edumorseCreate.sh projectName` script, create a new project and then type in a terminal 
 
     morse run projectName
 
