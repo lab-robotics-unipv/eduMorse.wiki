@@ -4,7 +4,7 @@ The aim of this page is to indicate details of the simulation obtained after the
 
 To run a "tutorial" simulation use `edumorseCreate` script to create a new project with:
 
-    edumorseCreate projectName
+    eduMorseCreate projectName
 
 and then run it with:
 
