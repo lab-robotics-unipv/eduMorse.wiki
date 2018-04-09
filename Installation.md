@@ -10,8 +10,7 @@ The `eduMorseCreate.sh` shell script allows to create a new eduMorse simulation.
 To create a new simulation, type in a terminal:
 
 ```
-$ chmod +x edumorseCreate.sh
-$ ./edumorseCreate.sh projectName
+$ eduMorseCreate projectName
 ```
 
 The script needs as argument the name of the project to create. The project folder has the same name of the project and inside it there are the same files of `/opt/eduMorse/project_template`. Characteristics of the simulation can be changed  by editing the configuration file `simulation.toml` in the project folder. The project folder is created in the same directory of the execution of the script.
@@ -22,8 +21,7 @@ The `eduMorseRunner.py` Python script allows to execute the utilities of the pro
 To run it, type in a terminal:
 
 ```
-$ chmod +x eduMorseRunner.py
-$ ./eduMorseRunner.py projectName
+$ eduMorseRunner projectName
 ```
 
 The script executes `server.py`, `collision.py` in this order. Afterwards, it waits for an input from keyboard.
