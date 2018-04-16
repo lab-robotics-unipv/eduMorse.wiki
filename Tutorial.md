@@ -2,6 +2,7 @@ The aim of this page is to indicate details of the simulation obtained after the
 
 ![simulation](https://github.com/danieledema/eduMorse/blob/master/wikiImages/simulation.png)
 
+After the installation, restart the terminal before running `edumorseCreate` in order to update the environment variables.  
 To run a "tutorial" simulation use `edumorseCreate` script to create a new project with:
 
     eduMorseCreate projectName
